@@ -44,3 +44,14 @@ Anomaly detection (15 holdout engines): all 15 raised an alarm, none in the firs
   Alarms show departure from early-life behaviour, not a diagnosed fault or sensor drift.
 - RUL status limits (60 and 30 cycles) are illustrative, not maintenance rules.
 - No uncertainty intervals. Not suitable for airworthiness decisions.
+## Dashboard
+RUL predictions for a holdout engine:
+![RUL prediction](screenshots/rul.png)
+
+Anomaly score against the alarm threshold:
+
+![Anomaly alarm](screenshots/alarm.png)
+
+## Key findings
+- XGBoost beat the LSTM on every metric, with about 22% lower RMSE against capped RUL (12.14 vs 15.52).
+- All 15 holdout engines raised an alarm, but warning time varied from 8 to 66 cycles, so some warnings may be too late to act on.
